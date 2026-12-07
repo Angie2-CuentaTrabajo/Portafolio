@@ -238,7 +238,7 @@ export const targetAudiences: TargetAudience[] = [
 export const contactInfo = {
   email: 'jhandev07@gmail.com',
   whatsapp: '+51 921 561 684',
-  whatsappMessage: 'Hola Jhan, me gustaria conversar sobre un proyecto digital.',
+  whatsappMessage: 'Hola Jhan, me gustaría conversar sobre un proyecto digital.',
   location: 'Perú / remoto',
   github: 'https://github.com/Jhanfranco07',
   linkedin: 'https://www.linkedin.com/in/jhandev07/'

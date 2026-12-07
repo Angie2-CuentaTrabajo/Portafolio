@@ -1,8 +1,10 @@
-import * as Icons from 'lucide-react';
+import { Building2, ClipboardCheck, Landmark, Rocket, UserRound } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { motion } from 'motion/react';
 import { targetAudiences } from '../data/content';
 import { SectionHeader } from './SectionHeader';
+
+const audienceIcons: Record<string, LucideIcon> = { Rocket, Building2, UserRound, Landmark, ClipboardCheck };
 
 const audienceAccents = [
   {
@@ -46,7 +48,7 @@ export function TargetAudience() {
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {targetAudiences.map((audience, index) => {
-            const Icon = Icons[audience.icon as keyof typeof Icons] as LucideIcon;
+            const Icon = audienceIcons[audience.icon];
             const accent = audienceAccents[index % audienceAccents.length];
 
             return (

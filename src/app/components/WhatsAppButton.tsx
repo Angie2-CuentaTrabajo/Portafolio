@@ -9,13 +9,29 @@ export function WhatsAppButton() {
   const [showHint, setShowHint] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
 
+  // Muestra el aviso una sola vez, cuando el visitante ya pasó el hero y lleva un rato navegando.
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      if (!isDismissed) setShowHint(true);
-    }, 2500);
+    if (isDismissed) return;
+    let timer: number | undefined;
 
-    return () => window.clearTimeout(timer);
+    const onScroll = () => {
+      if (window.scrollY < window.innerHeight * 0.9 || timer) return;
+      timer = window.setTimeout(() => setShowHint(true), 1200);
+      window.removeEventListener('scroll', onScroll);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.clearTimeout(timer);
+    };
   }, [isDismissed]);
+
+  useEffect(() => {
+    if (!showHint) return;
+    const timer = window.setTimeout(() => setShowHint(false), 9000);
+    return () => window.clearTimeout(timer);
+  }, [showHint]);
 
   const dismissHint = (event: MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
@@ -31,10 +47,13 @@ export function WhatsAppButton() {
         transition={{ delay: 0.7, duration: 0.25 }}
         type="button"
         onClick={() => openWhatsApp()}
-        className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-lg bg-emerald-500 text-white shadow-xl shadow-emerald-900/20 transition hover:bg-emerald-600 sm:bottom-6 sm:right-6"
+        whileHover={{ scale: 1.06 }}
+        whileTap={{ scale: 0.94 }}
+        className="group fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500 text-white shadow-xl shadow-emerald-900/20 transition hover:bg-emerald-600 sm:bottom-6 sm:right-6"
         aria-label="Contactar por WhatsApp"
       >
-        <WhatsAppIcon className="h-7 w-7" />
+        <span aria-hidden className="absolute inset-0 rounded-2xl bg-emerald-400 opacity-60 motion-safe:animate-[waPulse_2.8s_ease-out_infinite]" />
+        <WhatsAppIcon className="relative h-7 w-7" />
       </motion.button>
 
       <AnimatePresence>

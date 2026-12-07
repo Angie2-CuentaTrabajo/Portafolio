@@ -1,8 +1,10 @@
-import * as Icons from 'lucide-react';
+import { BarChart3, Blocks, Database, Layout, MessageSquare, Workflow } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { motion } from 'motion/react';
 import { services } from '../data/content';
 import { SectionHeader } from './SectionHeader';
+
+const serviceIcons: Record<string, LucideIcon> = { Layout, Database, MessageSquare, Workflow, BarChart3, Blocks };
 
 const accentStyles: Record<string, string> = {
   blue: 'bg-blue-400/12 text-blue-200 border-blue-300/20',
@@ -17,8 +19,8 @@ export function Solutions() {
   return (
     <section id="solutions" className="relative overflow-hidden bg-[#08111f] py-20 text-white lg:py-24">
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:56px_56px] opacity-35 motion-safe:animate-[gridDrift_22s_linear_infinite]" />
-      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#f8fafc] to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-300/30 to-transparent" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-blue-500/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -30,7 +32,7 @@ export function Solutions() {
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => {
-            const Icon = Icons[service.icon as keyof typeof Icons] as LucideIcon;
+            const Icon = serviceIcons[service.icon];
             const accent = accentStyles[service.accent] ?? accentStyles.blue;
 
             return (
@@ -41,9 +43,14 @@ export function Solutions() {
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.5, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -7 }}
-                className="group rounded-lg border border-white/10 bg-white/[0.06] p-6 shadow-sm shadow-black/20 backdrop-blur transition-colors duration-300 hover:border-blue-300/40 hover:bg-white/[0.09]"
+                onPointerMove={(event) => {
+                  const rect = event.currentTarget.getBoundingClientRect();
+                  event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+                  event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
+                }}
+                className="spotlight-card group relative overflow-hidden rounded-xl border border-white/10 bg-white/[0.06] p-6 shadow-sm shadow-black/20 backdrop-blur transition-colors duration-300 hover:border-blue-300/40 hover:bg-white/[0.09]"
               >
-                <div className={`mb-5 flex h-12 w-12 items-center justify-center rounded-lg border ${accent}`}>
+                <div className={`mb-5 flex h-12 w-12 items-center justify-center rounded-lg border transition duration-300 group-hover:scale-110 group-hover:-rotate-3 ${accent}`}>
                   {Icon && <Icon className="h-6 w-6" />}
                 </div>
                 <h3 className="text-xl font-bold text-white">{service.title}</h3>

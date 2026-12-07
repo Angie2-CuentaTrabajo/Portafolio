@@ -8,16 +8,12 @@ const footerLinks = [
   { name: 'Soluciones', href: '#solutions' },
   { name: 'Tecnologías', href: '#technologies' },
   { name: 'Proyectos', href: '#projects' },
+  { name: 'Proceso', href: '#process' },
   { name: 'Contacto', href: '#contact' }
 ];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
 
   return (
     <footer className="border-t border-slate-800 bg-slate-950 text-slate-300">
@@ -57,14 +53,13 @@ export function Footer() {
             <h4 className="font-black text-white">Navegación</h4>
             <div className="mt-4 grid gap-2">
               {footerLinks.map((link) => (
-                <button
+                <a
                   key={link.name}
-                  type="button"
-                  onClick={() => scrollToSection(link.href)}
-                  className="w-fit text-sm font-semibold text-slate-400 transition hover:text-white"
+                  href={link.href}
+                  className="w-fit text-sm font-semibold text-slate-400 transition hover:translate-x-0.5 hover:text-white"
                 >
                   {link.name}
-                </button>
+                </a>
               ))}
             </div>
           </div>

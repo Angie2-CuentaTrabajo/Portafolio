@@ -3,11 +3,6 @@ import { motion } from 'motion/react';
 import { openWhatsApp } from '../utils/whatsapp';
 
 export function CTA() {
-  const scrollToContact = () => {
-    const element = document.querySelector('#contact');
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section className="bg-slate-950 py-20 text-white sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -37,14 +32,13 @@ export function CTA() {
               <MessageCircle className="h-5 w-5 text-blue-600" />
               Escríbeme por WhatsApp
             </button>
-            <button
-              type="button"
-              onClick={scrollToContact}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/25 px-6 py-3 text-base font-black text-white transition hover:bg-white/10"
+            <a
+              href="#contact"
+              className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/25 px-6 py-3 text-base font-black text-white transition hover:bg-white/10"
             >
               Ir al formulario
-              <ArrowRight className="h-5 w-5" />
-            </button>
+              <ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" />
+            </a>
           </div>
         </motion.div>
       </div>

@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Info, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { technologies } from '../data/content';
+import { useModalBehavior } from '../hooks/useModalBehavior';
 import type { Technology } from '../data/types';
 import { SectionHeader } from './SectionHeader';
 import { TechLogo } from './TechLogo';
@@ -34,6 +35,7 @@ const techDescriptions: Record<string, { what: string; use: string }> = {
 
 export function Technologies() {
   const [selectedTech, setSelectedTech] = useState<Technology | null>(null);
+  const closeTech = useCallback(() => setSelectedTech(null), []);
 
   return (
     <section id="technologies" className="relative overflow-hidden bg-[linear-gradient(180deg,#f8fafc_0%,#eaf3ff_45%,#ffffff_100%)] py-20 lg:py-24">
@@ -74,9 +76,10 @@ export function Technologies() {
                     whileHover={{ y: -3, scale: 1.02 }}
                     whileTap={{ scale: 0.96, rotateY: 8 }}
                     onClick={() => setSelectedTech(tech)}
+                    aria-label={`Ver detalles de ${tech.name}`}
                     className="group relative flex min-h-[118px] w-full flex-col items-center justify-center rounded-lg border border-slate-200 bg-white p-3 text-center shadow-sm transition-colors duration-300 hover:border-blue-300 hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-blue-100"
                   >
-                    <Info className="absolute right-2 top-2 h-4 w-4 text-slate-300 transition group-hover:text-blue-500" />
+                    <Info aria-hidden className="absolute right-2 top-2 h-4 w-4 text-slate-300 transition group-hover:text-blue-500" />
                     <TechLogo name={tech.name} />
                     <span className="mt-3 text-sm font-bold leading-tight text-slate-800">{tech.name}</span>
                   </motion.button>
@@ -88,7 +91,7 @@ export function Technologies() {
       </div>
 
       <AnimatePresence>
-        {selectedTech && <TechnologyDialog tech={selectedTech} onClose={() => setSelectedTech(null)} />}
+        {selectedTech && <TechnologyDialog tech={selectedTech} onClose={closeTech} />}
       </AnimatePresence>
     </section>
   );
@@ -99,6 +102,7 @@ function TechnologyDialog({ tech, onClose }: { tech: Technology; onClose: () => 
     what: 'Tecnología utilizada en el desarrollo de productos digitales.',
     use: 'La utilizo según las necesidades técnicas de cada proyecto.'
   };
+  useModalBehavior(onClose);
 
   return (
     <motion.div
@@ -114,14 +118,14 @@ function TechnologyDialog({ tech, onClose }: { tech: Technology; onClose: () => 
       <motion.div
         initial={{ opacity: 0, y: 30, rotateX: -14, scale: 0.92 }}
         animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 20, rotateX: 10, scale: 0.94 }}
+        exit={{ opacity: 0, y: 20, rotateX: 10, scale: 0.94, transition: { duration: 0.18 } }}
         transition={{ type: 'spring', stiffness: 260, damping: 24 }}
         className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 shadow-2xl shadow-blue-950/25 sm:p-8"
         onClick={(event) => event.stopPropagation()}
         style={{ transformPerspective: 1000 }}
       >
         <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-blue-500 via-violet-500 to-cyan-400" />
-        <button type="button" onClick={onClose} className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900" aria-label="Cerrar información">
+        <button type="button" onClick={onClose} className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900" aria-label="Cerrar información" autoFocus>
           <X className="h-5 w-5" />
         </button>
 
