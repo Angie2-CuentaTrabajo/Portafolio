@@ -62,7 +62,7 @@ export function Technologies() {
                       aria-label={`Ver detalles de ${tech.name}`}
                       className="flex h-full min-h-[104px] w-full flex-col items-center justify-center gap-2.5 rounded-2xl bg-white p-3 text-center ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:ring-azure/50 hover:shadow-[0_12px_30px_-16px_rgba(79,124,255,0.5)]"
                     >
-                      <TechLogo name={tech.name} />
+                      <TechLogo name={tech.name} bare />
                       <span className="text-[13px] font-medium leading-tight text-slate-700">{tech.name}</span>
                     </motion.button>
                   </li>
@@ -112,7 +112,7 @@ function TechnologyDialog({ tech, onClose }: { tech: Technology; onClose: () => 
         </button>
 
         <div className="flex items-center gap-4 pr-12">
-          <TechLogo name={tech.name} />
+          <TechLogo name={tech.name} size="lg" />
           <div>
                         <h3 id="technology-title" className="font-display text-3xl font-semibold text-ink">{tech.name}</h3>
           </div>

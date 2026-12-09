@@ -41,7 +41,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" aria-labelledby="contact-title" className="bg-paper py-24 lg:py-32">
+    <section id="contact" aria-labelledby="contact-title" className="bg-paper pb-32 pt-24 lg:pb-44 lg:pt-32 relative z-10 -mt-8 rounded-t-[2rem] shadow-[0_-24px_48px_-24px_rgba(11,16,32,0.35)] lg:-mt-12 lg:rounded-t-[3rem]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
           id="contact-title"

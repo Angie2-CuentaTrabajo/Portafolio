@@ -62,7 +62,7 @@ export function WhatsAppButton() {
             initial={{ opacity: 0, y: 12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            className="fixed bottom-24 right-5 z-40 max-w-[280px] rounded-lg border border-slate-200 bg-white p-4 shadow-2xl sm:right-6"
+            className="fixed bottom-24 right-5 z-40 hidden max-w-[280px] sm:block rounded-lg border border-slate-200 bg-white p-4 shadow-2xl sm:right-6"
           >
             <button
               type="button"

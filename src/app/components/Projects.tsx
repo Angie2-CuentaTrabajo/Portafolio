@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Bot, BriefcaseBusiness, ChartNoAxesCombined, Check, FileCog, Globe2, HeartPulse, Landmark, X } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { AnimatePresence, motion, useDragControls, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { projects } from '../data/content';
 import { Project } from '../data/types';
 import { useModalBehavior } from '../hooks/useModalBehavior';
@@ -37,7 +37,7 @@ export function Projects() {
   const closeProject = useCallback(() => setSelectedProject(null), []);
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="relative bg-ink py-24 text-white lg:py-32">
+    <section id="projects" aria-labelledby="projects-title" className="relative bg-ink pb-32 pt-24 text-white lg:pb-44 lg:pt-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
           id="projects-title"
@@ -102,6 +102,10 @@ function FeatureRow({ project, reversed, onOpen }: { project: Project; reversed:
         target="_blank"
         rel="noopener noreferrer"
         style={{ y: imageY }}
+        initial={reduceMotion ? false : { clipPath: 'inset(10% 6% 10% 6% round 20px)', opacity: 0.35, scale: 0.97 }}
+        whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 12px)', opacity: 1, scale: 1 }}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className={`group block lg:col-span-7 ${reversed ? 'lg:order-2' : ''}`}
         aria-label={`Abrir ${project.title} en una pestaña nueva`}
       >
@@ -132,7 +136,7 @@ function FeatureRow({ project, reversed, onOpen }: { project: Project; reversed:
         <div className="mt-7 flex flex-wrap items-center gap-2" aria-label="Tecnologías">
           {project.technologies.slice(0, 5).map((tech) => (
             <span key={tech} className="inline-flex items-center gap-2 rounded-full bg-white/[0.05] py-1 pl-1 pr-3 text-xs font-medium text-white/70 ring-1 ring-white/10">
-              <TechLogo name={tech} className="[&>span]:h-6 [&>span]:w-6 [&>span]:rounded-full [&_svg]:h-3.5 [&_svg]:w-3.5" />
+              <TechLogo name={tech} size="xs" />
               {tech}
             </span>
           ))}
@@ -192,6 +196,7 @@ function ConceptCard({ project, onOpen }: { project: Project; onOpen: () => void
 
 function ProjectModal({ project, onClose }: { project: Project; onClose: () => void }) {
   const Icon = projectIcons[project.category] ?? Globe2;
+  const dragControls = useDragControls();
   useModalBehavior(onClose);
 
   return (
@@ -210,10 +215,22 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 32, transition: { duration: 0.18 } }}
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+        drag="y"
+        dragListener={false}
+        dragControls={dragControls}
+        dragConstraints={{ top: 0, bottom: 0 }}
+        dragElastic={{ top: 0, bottom: 0.6 }}
+        onDragEnd={(_, info) => {
+          if (info.offset.y > 110 || info.velocity.y > 600) onClose();
+        }}
         className="max-h-[92svh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-t-3xl bg-white text-ink shadow-2xl sm:rounded-3xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200/80 bg-white/95 px-5 py-4 backdrop-blur sm:px-7">
+        <div
+          onPointerDown={(event) => dragControls.start(event)}
+          className="sticky top-0 z-10 flex touch-none items-center justify-between gap-3 border-b border-slate-200/80 bg-white/95 px-5 pb-4 pt-6 backdrop-blur sm:touch-auto sm:px-7 sm:pt-4"
+        >
+          <span aria-hidden className="absolute left-1/2 top-2 h-1 w-10 -translate-x-1/2 rounded-full bg-slate-300 sm:hidden" />
           <div className="flex min-w-0 items-center gap-3">
             <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-ink text-white">
               <Icon className="h-5 w-5" aria-hidden />
@@ -271,7 +288,7 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
             <div className="mt-3 flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
                 <span key={tech} className="inline-flex items-center gap-2 rounded-full bg-slate-50 py-1 pl-1 pr-3 text-sm font-medium text-slate-700 ring-1 ring-slate-200">
-                  <TechLogo name={tech} className="[&>span]:h-7 [&>span]:w-7 [&>span]:rounded-full [&_svg]:h-4 [&_svg]:w-4" />
+                  <TechLogo name={tech} size="xs" />
                   {tech}
                 </span>
               ))}

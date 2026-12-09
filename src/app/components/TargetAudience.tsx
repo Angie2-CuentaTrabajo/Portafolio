@@ -6,7 +6,7 @@ const audienceIcons: Record<string, LucideIcon> = { Rocket, Building2, UserRound
 
 export function TargetAudience() {
   return (
-    <section aria-labelledby="audience-title" className="bg-paper pb-24 lg:pb-32">
+    <section aria-labelledby="audience-title" className="bg-paper pb-32 lg:pb-44">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="rounded-3xl bg-white p-7 ring-1 ring-slate-200 sm:p-10 lg:p-12">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_2fr] lg:gap-14">

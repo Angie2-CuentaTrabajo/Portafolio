@@ -56,8 +56,13 @@ export function SiteNav() {
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => event.key === 'Escape' && setMenuOpen(false);
+    const { overflow } = document.body.style;
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [menuOpen]);
 
   return (
@@ -70,8 +75,10 @@ export function SiteNav() {
 
       <div
         className={`mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 sm:mx-4 sm:px-5 xl:mx-auto ${
-          scrolled || menuOpen
-            ? 'mx-3 border border-white/10 bg-ink/80 shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl'
+          menuOpen
+            ? 'mx-3 border border-transparent bg-transparent'
+            : scrolled
+            ? 'mx-3 border border-white/10 bg-ink/90 shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl'
             : 'mx-3 border border-transparent bg-transparent'
         }`}
       >
@@ -131,31 +138,59 @@ export function SiteNav() {
           <motion.nav
             id="mobile-menu"
             aria-label="Menú móvil"
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-3 mt-2 overflow-hidden rounded-3xl border border-white/10 bg-ink/95 p-2 shadow-2xl backdrop-blur-xl sm:mx-4 lg:hidden"
+            initial={{ clipPath: 'circle(0% at calc(100% - 2.75rem) 2.4rem)' }}
+            animate={{ clipPath: 'circle(150% at calc(100% - 2.75rem) 2.4rem)' }}
+            exit={{ clipPath: 'circle(0% at calc(100% - 2.75rem) 2.4rem)', transition: { duration: 0.35, ease: [0.4, 0, 0.2, 1] } }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 -z-10 flex flex-col bg-ink px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-28 lg:hidden"
           >
-            {navItems.map((item, index) => {
-              const isActive = active === item.href.slice(1);
-              return (
-                <motion.a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.03 * index }}
-                  className={`flex items-center justify-between rounded-2xl px-4 py-3.5 text-base font-semibold transition ${
-                    isActive ? 'bg-white/10 text-white' : 'text-white/70 hover:bg-white/5 hover:text-white'
-                  }`}
-                >
-                  {item.label}
-                  {isActive && <span className="h-1.5 w-1.5 rounded-full bg-azure" />}
-                </motion.a>
-              );
-            })}
+            <div aria-hidden className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(79,124,255,0.25),transparent_70%)] blur-2xl" />
+            <ul className="relative grid gap-1">
+              {navItems.map((item, index) => {
+                const isActive = active === item.href.slice(1);
+                return (
+                  <motion.li
+                    key={item.href}
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                    transition={{ delay: 0.12 + 0.045 * index, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <a
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={isActive ? 'true' : undefined}
+                      className={`font-display flex items-center justify-between py-2 text-[2.5rem] font-semibold leading-tight transition-colors ${
+                        isActive ? 'text-white' : 'text-white/45 active:text-white'
+                      }`}
+                    >
+                      {item.label}
+                      {isActive && <span className="h-2 w-2 rounded-full bg-azure" aria-hidden />}
+                    </a>
+                  </motion.li>
+                );
+              })}
+            </ul>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, transition: { duration: 0.12 } }}
+              transition={{ delay: 0.45, duration: 0.5 }}
+              className="relative mt-auto grid gap-3"
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  openWhatsApp();
+                }}
+                className="min-h-14 rounded-full bg-white text-base font-semibold text-ink"
+              >
+                Escribir por WhatsApp
+              </button>
+              <p className="text-center text-sm text-white/45">Desde Perú, también en remoto</p>
+            </motion.div>
           </motion.nav>
         )}
       </AnimatePresence>

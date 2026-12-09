@@ -252,3 +252,21 @@ html {
     opacity: 0;
   }
 }
+
+/* Respuesta táctil: los botones y enlaces se hunden levemente al tocarlos en pantallas táctiles. */
+@media (hover: none) {
+  a,
+  button {
+    transition-property: transform, background-color, color, box-shadow, opacity;
+  }
+
+  a:active,
+  button:active {
+    transform: scale(0.97);
+  }
+}
+
+a,
+button {
+  touch-action: manipulation;
+}

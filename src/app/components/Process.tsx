@@ -74,7 +74,7 @@ export function Process() {
   const goToNext = () => setActiveIndex((current) => Math.min(current + 1, processSteps.length - 1));
 
   return (
-    <section id="process" aria-labelledby="process-title" className="relative overflow-hidden bg-ink py-24 text-white lg:py-32">
+    <section id="process" aria-labelledby="process-title" className="overflow-hidden bg-ink py-24 text-white lg:py-32 relative z-10 -mt-8 rounded-t-[2rem] shadow-[0_-24px_48px_-24px_rgba(11,16,32,0.35)] lg:-mt-12 lg:rounded-t-[3rem]">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">

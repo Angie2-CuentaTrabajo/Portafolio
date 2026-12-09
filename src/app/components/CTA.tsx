@@ -2,7 +2,7 @@ import { openWhatsApp } from '../utils/whatsapp';
 
 export function CTA() {
   return (
-    <section aria-labelledby="cta-title" className="border-t border-white/[0.07] bg-ink py-24 text-white lg:py-28">
+    <section aria-labelledby="cta-title" className="border-t border-white/[0.07] bg-ink pb-32 pt-24 text-white lg:pb-40 lg:pt-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div
           className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center"

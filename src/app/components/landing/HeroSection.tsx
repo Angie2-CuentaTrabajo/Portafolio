@@ -211,7 +211,7 @@ function TechBar() {
                 aria-hidden={index >= stackItems.length}
                 className="flex items-center gap-2.5 px-3 py-1.5 transition duration-300 hover:[transform:translateZ(18px)_scale(1.05)]"
               >
-                <TechLogo name={item} className="shrink-0 [&>span]:h-8 [&>span]:w-8 [&_svg]:h-5 [&_svg]:w-5" />
+                <TechLogo name={item} size="sm" />
                 <span className="whitespace-nowrap text-sm font-medium text-white/75">{item}</span>
               </div>
             ))}

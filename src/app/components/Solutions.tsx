@@ -7,7 +7,7 @@ const serviceIcons: Record<string, LucideIcon> = { Layout, Database, MessageSqua
 
 export function Solutions() {
   return (
-    <section id="solutions" aria-labelledby="solutions-title" className="bg-paper py-24 lg:py-32">
+    <section id="solutions" aria-labelledby="solutions-title" className="bg-paper py-24 lg:py-32 relative z-10 -mt-8 rounded-t-[2rem] shadow-[0_-24px_48px_-24px_rgba(11,16,32,0.35)] lg:-mt-12 lg:rounded-t-[3rem]">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
           id="solutions-title"
