@@ -5,10 +5,15 @@ import { projects } from '../../data/content';
 import { openWhatsApp } from '../../utils/whatsapp';
 import { BrowserFrame, hostnameOf } from '../BrowserFrame';
 import { TechLogo } from '../TechLogo';
+import { HeroVideo } from './HeroVideo';
 
 const liveProjects = projects.filter((project) => project.liveUrl);
 const liveCountWords = ['Ninguna', 'Una', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Ocho'];
 const liveCount = liveCountWords[liveProjects.length] ?? String(liveProjects.length);
+
+const heroVideoUrl =
+  import.meta.env.VITE_HERO_VIDEO_URL ??
+  'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260308_114720_3dabeb9e-2c39-4907-b747-bc3544e2d5b7.mp4';
 
 const stackItems = ['Next.js', 'React', 'TypeScript', 'Python', 'Tailwind CSS', 'PostgreSQL', 'Supabase', 'n8n'];
 
@@ -27,11 +32,27 @@ const rise: Variants = {
 export function HeroSection() {
   return (
     <section id="hero" className="relative overflow-hidden bg-ink text-white">
+      <HeroVideo src={heroVideoUrl} />
+      {/* Etalonaje: lleva el vídeo a la paleta azul/lavanda del sitio. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-40 top-[-10%] h-[44rem] w-[44rem] rounded-full bg-[radial-gradient(circle,rgba(79,124,255,0.22),rgba(167,139,250,0.08)_45%,transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,#4f7cff_0%,#a78bfa_100%)] opacity-40 mix-blend-color"
       />
-      <div aria-hidden className="hero-noise pointer-events-none absolute inset-0 opacity-[0.05]" />
+      {/* Legibilidad: más oscuro detrás del texto y en los bordes. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(11,16,32,0.92)_0%,rgba(11,16,32,0.7)_38%,rgba(11,16,32,0.35)_70%,rgba(11,16,32,0.55)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(11,16,32,0.75)_0%,rgba(11,16,32,0.55)_45%,rgba(11,16,32,0.85)_100%)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(11,16,32,0.75)_100%)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 top-[-10%] h-[44rem] w-[44rem] rounded-full bg-[radial-gradient(circle,rgba(79,124,255,0.2),rgba(167,139,250,0.06)_45%,transparent_70%)] blur-2xl"
+      />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
+      <div aria-hidden className="hero-noise pointer-events-none absolute inset-0 opacity-[0.07]" />
 
       <div className="relative mx-auto grid max-w-7xl gap-14 px-5 pb-16 pt-32 sm:px-8 lg:min-h-[100svh] lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-10 lg:pb-24 lg:pt-28">
         <motion.div variants={container} initial="hidden" animate="show" className="max-w-xl">
