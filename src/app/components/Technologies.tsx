@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Info, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { technologies } from '../data/content';
 import { useModalBehavior } from '../hooks/useModalBehavior';
@@ -38,54 +38,37 @@ export function Technologies() {
   const closeTech = useCallback(() => setSelectedTech(null), []);
 
   return (
-    <section id="technologies" className="relative overflow-hidden bg-[linear-gradient(180deg,#f8fafc_0%,#eaf3ff_45%,#ffffff_100%)] py-20 lg:py-24">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-200 to-transparent" />
-      <div className="absolute left-0 top-24 h-[70%] w-1/3 bg-[linear-gradient(90deg,rgba(59,130,246,0.08),transparent)]" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="technologies" aria-labelledby="technologies-title" className="border-t border-slate-300/60 bg-paper py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
-          eyebrow="Tecnologías"
-          title="Un stack práctico para crear interfaces, automatizaciones, datos y despliegues."
-          description="Agrupado por uso real: tecnologías base, frameworks, librerías, runtimes y plataformas para diseño, datos, integraciones y publicación."
+          id="technologies-title"
+          title="Herramientas que uso en cada proyecto"
+          description="Agrupadas por uso real. Toca cualquiera para ver qué es y para qué la utilizo."
         />
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          {technologies.map((category, categoryIndex) => (
-            <motion.article
-              key={category.category}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.5, delay: categoryIndex * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{ y: -4 }}
-              className="rounded-lg border border-slate-200 bg-white/80 p-5 shadow-sm shadow-blue-100/50 backdrop-blur transition-colors duration-300 hover:border-blue-200"
-            >
-              <div className="mb-5 lg:min-h-[124px]">
-                <h3 className="text-xl font-black text-slate-950">{category.category}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{category.description}</p>
-              </div>
+        <div className="grid gap-12 lg:grid-cols-3 lg:gap-10">
+          {technologies.map((category) => (
+            <div key={category.category}>
+              <h3 className="text-lg font-semibold text-ink">{category.category}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600 lg:min-h-[48px]">{category.description}</p>
 
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
-                {category.items.map((tech, index) => (
-                  <motion.button
-                    type="button"
-                    key={tech.name}
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.35, delay: categoryIndex * 0.04 + index * 0.025 }}
-                    whileHover={{ y: -3, scale: 1.02 }}
-                    whileTap={{ scale: 0.96, rotateY: 8 }}
-                    onClick={() => setSelectedTech(tech)}
-                    aria-label={`Ver detalles de ${tech.name}`}
-                    className="group relative flex min-h-[118px] w-full flex-col items-center justify-center rounded-lg border border-slate-200 bg-white p-3 text-center shadow-sm transition-colors duration-300 hover:border-blue-300 hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-blue-100"
-                  >
-                    <Info aria-hidden className="absolute right-2 top-2 h-4 w-4 text-slate-300 transition group-hover:text-blue-500" />
-                    <TechLogo name={tech.name} />
-                    <span className="mt-3 text-sm font-bold leading-tight text-slate-800">{tech.name}</span>
-                  </motion.button>
+              <ul className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-3">
+                {category.items.map((tech) => (
+                  <li key={tech.name}>
+                    <motion.button
+                      type="button"
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => setSelectedTech(tech)}
+                      aria-label={`Ver detalles de ${tech.name}`}
+                      className="flex h-full min-h-[104px] w-full flex-col items-center justify-center gap-2.5 rounded-2xl bg-white p-3 text-center ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:ring-azure/50 hover:shadow-[0_12px_30px_-16px_rgba(79,124,255,0.5)]"
+                    >
+                      <TechLogo name={tech.name} />
+                      <span className="text-[13px] font-medium leading-tight text-slate-700">{tech.name}</span>
+                    </motion.button>
+                  </li>
                 ))}
-              </div>
-            </motion.article>
+              </ul>
+            </div>
           ))}
         </div>
       </div>
@@ -109,7 +92,7 @@ function TechnologyDialog({ tech, onClose }: { tech: Technology; onClose: () => 
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-ink/70 p-4 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -120,31 +103,29 @@ function TechnologyDialog({ tech, onClose }: { tech: Technology; onClose: () => 
         animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, rotateX: 10, scale: 0.94, transition: { duration: 0.18 } }}
         transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-        className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-blue-100 bg-white p-6 shadow-2xl shadow-blue-950/25 sm:p-8"
+        className="relative w-full max-w-lg overflow-hidden rounded-3xl bg-white p-6 shadow-2xl shadow-ink/30 sm:p-8"
         onClick={(event) => event.stopPropagation()}
         style={{ transformPerspective: 1000 }}
       >
-        <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-blue-500 via-violet-500 to-cyan-400" />
-        <button type="button" onClick={onClose} className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900" aria-label="Cerrar información" autoFocus>
+                <button type="button" onClick={onClose} className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900" aria-label="Cerrar información" autoFocus>
           <X className="h-5 w-5" />
         </button>
 
         <div className="flex items-center gap-4 pr-12">
           <TechLogo name={tech.name} />
           <div>
-            <p className="text-sm font-bold text-blue-600">Tecnología</p>
-            <h3 id="technology-title" className="text-2xl font-black text-slate-950">{tech.name}</h3>
+                        <h3 id="technology-title" className="font-display text-3xl font-semibold text-ink">{tech.name}</h3>
           </div>
         </div>
 
         <div className="mt-6 grid gap-4">
-          <div className="rounded-xl bg-slate-50 p-4">
-            <h4 className="font-black text-slate-950">¿Qué es?</h4>
+          <div className="rounded-2xl bg-paper p-4">
+            <h4 className="font-semibold text-ink">¿Qué es?</h4>
             <p className="mt-2 leading-7 text-slate-600">{detail.what}</p>
           </div>
-          <div className="rounded-xl bg-blue-50 p-4">
-            <h4 className="font-black text-blue-950">¿Para qué la uso?</h4>
-            <p className="mt-2 leading-7 text-blue-900/75">{detail.use}</p>
+          <div className="rounded-2xl bg-[#eef2ff] p-4">
+            <h4 className="font-semibold text-ink">¿Para qué la uso?</h4>
+            <p className="mt-2 leading-7 text-slate-700">{detail.use}</p>
           </div>
         </div>
       </motion.div>

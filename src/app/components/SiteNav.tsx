@@ -6,10 +6,10 @@ import { openWhatsApp } from '../utils/whatsapp';
 
 export const navItems = [
   { label: 'Inicio', href: '#hero' },
-  { label: 'Sobre mí', href: '#about' },
-  { label: 'Soluciones', href: '#solutions' },
-  { label: 'Tecnologías', href: '#technologies' },
   { label: 'Proyectos', href: '#projects' },
+  { label: 'Soluciones', href: '#solutions' },
+  { label: 'Sobre mí', href: '#about' },
+  { label: 'Tecnologías', href: '#technologies' },
   { label: 'Proceso', href: '#process' },
   { label: 'Contacto', href: '#contact' }
 ];
@@ -65,19 +65,19 @@ export function SiteNav() {
       <motion.div
         aria-hidden
         style={{ scaleX: progress }}
-        className="absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-blue-400 via-violet-400 to-cyan-300"
+        className="absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-azure to-lavender"
       />
 
       <div
         className={`mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 sm:mx-4 sm:px-5 xl:mx-auto ${
           scrolled || menuOpen
-            ? 'mx-3 border border-white/10 bg-[#0a0614]/75 shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl'
+            ? 'mx-3 border border-white/10 bg-ink/80 shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl'
             : 'mx-3 border border-transparent bg-transparent'
         }`}
       >
         <a href="#hero" className="flex items-center gap-3" aria-label="Ir al inicio">
           <img src={logo} alt="" className="h-8 w-auto" />
-          <span className="hidden text-base font-semibold text-white/90 sm:inline">Jhan Franco</span>
+          <span className="font-display hidden text-lg font-semibold text-white sm:inline">Jhan Franco</span>
         </a>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Principal">
@@ -109,7 +109,7 @@ export function SiteNav() {
           <button
             type="button"
             onClick={() => openWhatsApp()}
-            className="rounded-full bg-white px-4 py-2 text-sm font-bold text-[#08020f] transition hover:-translate-y-0.5 hover:bg-blue-50"
+            className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:bg-[#e8eeff]"
           >
             Escríbeme
           </button>
@@ -135,7 +135,7 @@ export function SiteNav() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-3 mt-2 overflow-hidden rounded-3xl border border-white/10 bg-[#0a0614]/90 p-2 shadow-2xl backdrop-blur-xl sm:mx-4 lg:hidden"
+            className="mx-3 mt-2 overflow-hidden rounded-3xl border border-white/10 bg-ink/95 p-2 shadow-2xl backdrop-blur-xl sm:mx-4 lg:hidden"
           >
             {navItems.map((item, index) => {
               const isActive = active === item.href.slice(1);
@@ -152,7 +152,7 @@ export function SiteNav() {
                   }`}
                 >
                   {item.label}
-                  {isActive && <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />}
+                  {isActive && <span className="h-1.5 w-1.5 rounded-full bg-azure" />}
                 </motion.a>
               );
             })}

@@ -17,7 +17,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-background">
         <a
-          href="#about"
+          href="#projects"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-slate-950"
         >
           Saltar al contenido
@@ -25,10 +25,10 @@ export default function App() {
         <SiteNav />
         <HeroSection />
         <main>
-          <About />
-          <Solutions />
-          <Technologies />
           <Projects />
+          <Solutions />
+          <About />
+          <Technologies />
           <TargetAudience />
           <Process />
           <CTA />

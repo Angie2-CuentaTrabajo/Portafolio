@@ -1,13 +1,14 @@
 import { Github, Linkedin, Mail } from 'lucide-react';
+import logo from '@/assets/logo.png';
 import { contactInfo } from '../data/content';
 import { openWhatsApp } from '../utils/whatsapp';
 import { WhatsAppIcon } from './BrandIcons';
 
 const footerLinks = [
   { name: 'Inicio', href: '#hero' },
+  { name: 'Proyectos', href: '#projects' },
   { name: 'Soluciones', href: '#solutions' },
   { name: 'Tecnologías', href: '#technologies' },
-  { name: 'Proyectos', href: '#projects' },
   { name: 'Proceso', href: '#process' },
   { name: 'Contacto', href: '#contact' }
 ];
@@ -16,13 +17,13 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-800 bg-slate-950 text-slate-300">
+    <footer className="border-t border-white/[0.07] bg-ink text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
           <div>
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white text-sm font-black text-slate-950">JF</span>
-              <h3 className="text-xl font-black text-white">Jhan Franco</h3>
+              <img src={logo} alt="" className="h-9 w-auto" />
+              <p className="font-display text-2xl font-semibold text-white">Jhan Franco</p>
             </div>
             <p className="mt-4 max-w-md leading-7 text-slate-400">
               Desarrollo web, automatización, IA aplicada y herramientas digitales para resolver procesos reales con claridad.
@@ -32,7 +33,7 @@ export function Footer() {
                 href={contactInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-slate-300 transition hover:bg-white/10 hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-slate-300 transition hover:bg-white/10 hover:text-white"
                 aria-label="LinkedIn"
               >
                 <Linkedin className="h-5 w-5" />
@@ -41,7 +42,7 @@ export function Footer() {
                 href={contactInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-slate-300 transition hover:bg-white/10 hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-slate-300 transition hover:bg-white/10 hover:text-white"
                 aria-label="GitHub"
               >
                 <Github className="h-5 w-5" />
@@ -50,7 +51,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-black text-white">Navegación</h4>
+            <h4 className="font-semibold text-white">Navegación</h4>
             <div className="mt-4 grid gap-2">
               {footerLinks.map((link) => (
                 <a
@@ -65,7 +66,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-black text-white">Contacto</h4>
+            <h4 className="font-semibold text-white">Contacto</h4>
             <div className="mt-4 grid gap-3">
               <a href={`mailto:${contactInfo.email}`} className="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 transition hover:text-white">
                 <Mail className="h-4 w-4 text-blue-300" />
@@ -84,7 +85,7 @@ export function Footer() {
         </div>
 
         <div className="mt-10 border-t border-white/10 pt-6 text-sm text-slate-500">
-          © {currentYear} Jhan Franco. Hecho para crecer con proyectos reales.
+          © {currentYear} Jhan Franco. Desarrollo web, automatización e IA desde Perú.
         </div>
       </div>
     </footer>

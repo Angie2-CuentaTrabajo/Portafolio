@@ -41,25 +41,19 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-[linear-gradient(180deg,#f8fbff_0%,#eef6ff_52%,#ffffff_100%)] py-20 lg:py-24">
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(15,23,42,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.03)_1px,transparent_1px)] bg-[size:72px_72px] opacity-45 motion-safe:animate-[gridDrift_28s_linear_infinite]" />
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-200 to-transparent" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section id="contact" aria-labelledby="contact-title" className="bg-paper py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeader
-          eyebrow="Contacto"
-          title="Cuéntame qué necesitas construir."
+          id="contact-title"
+          title="Cuéntame qué necesitas construir"
           description="Puedes enviar un resumen desde el formulario o escribir directo por WhatsApp si ya tienes una idea clara del proyecto."
         />
 
         <div className="grid gap-8 lg:grid-cols-[0.78fr_1fr] lg:items-start">
           <motion.aside
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-70px' }}
-            transition={{ duration: 0.45 }}
-            className="rounded-lg border border-slate-200 bg-slate-950 p-6 text-white shadow-xl shadow-slate-200/70 sm:p-8"
+            className="rounded-3xl bg-ink p-6 text-white sm:p-8"
           >
-            <h3 className="text-2xl font-black">Jhan Franco</h3>
+            <h3 className="font-display text-3xl font-semibold">Jhan Franco</h3>
             <p className="mt-3 leading-7 text-slate-300">
               Disponible para proyectos freelance de desarrollo web, automatización, dashboards, asistentes inteligentes y herramientas internas.
             </p>
@@ -75,7 +69,7 @@ export function Contact() {
                 href={contactInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-blue-400/30 bg-blue-500/10 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-blue-500/20"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15 text-white transition hover:bg-white/10"
               >
                 <Linkedin className="h-4 w-4 text-[#0A66C2]" />
                 LinkedIn
@@ -84,7 +78,7 @@ export function Contact() {
                 href={contactInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-violet-400/30 bg-violet-500/10 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-violet-500/20"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold ring-1 ring-white/15 text-white transition hover:bg-white/10"
               >
                 <Github className="h-4 w-4 text-violet-300" />
                 GitHub
@@ -93,12 +87,8 @@ export function Contact() {
           </motion.aside>
 
           <motion.form
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-70px' }}
-            transition={{ duration: 0.45, delay: 0.08 }}
             onSubmit={handleSubmit(onSubmit)}
-            className="rounded-lg border border-white/80 bg-white/85 p-6 shadow-xl shadow-blue-100/60 backdrop-blur sm:p-8"
+            className="rounded-3xl bg-white p-6 ring-1 ring-slate-200 sm:p-8"
           >
             <div className="grid gap-5 sm:grid-cols-2 [&>div]:mt-0">
               <Field id="name" label="Nombre" error={errors.name?.message}>
@@ -167,7 +157,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-base font-black text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-base font-semibold text-white transition hover:bg-azure disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>
@@ -176,8 +166,8 @@ export function Contact() {
                 </>
               ) : (
                 <>
-                  Enviar consulta
-                  <Send className="h-5 w-5" />
+                  Enviar por WhatsApp
+                  <Send className="h-4 w-4" />
                 </>
               )}
             </button>
@@ -202,7 +192,7 @@ export function Contact() {
 function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: ReactNode }) {
   return (
     <div className="mt-5">
-      <label htmlFor={id} className="mb-2 block text-sm font-bold text-slate-800">
+      <label htmlFor={id} className="mb-2 block text-sm font-medium text-slate-800">
         {label}
       </label>
       {children}
@@ -212,8 +202,8 @@ function Field({ id, label, error, children }: { id: string; label: string; erro
 }
 
 function inputClass(hasError: boolean) {
-  return `w-full rounded-lg border bg-white px-4 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:ring-4 ${
-    hasError ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-slate-300 focus:border-blue-500 focus:ring-blue-100'
+  return `w-full rounded-xl border bg-white px-4 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:ring-4 ${
+    hasError ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-slate-300 focus:border-azure focus:ring-azure/15'
   }`;
 }
 
@@ -236,13 +226,13 @@ function ContactLink({
         : 'bg-sky-500/15 text-sky-400';
 
   const content = (
-    <div className="flex items-start gap-3 rounded-lg border border-white/10 bg-white/5 p-4">
+    <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition hover:bg-white/[0.07]">
       <span className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg ${iconStyle}`}>
         <Icon className="h-5 w-5" />
       </span>
       <div>
-        <p className="text-sm font-bold text-slate-400">{label}</p>
-        <p className="mt-1 break-words text-sm font-bold text-white">{value}</p>
+        <p className="text-sm font-medium text-slate-400">{label}</p>
+        <p className="mt-1 break-words text-sm font-medium text-white">{value}</p>
       </div>
     </div>
   );

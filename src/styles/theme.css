@@ -1,5 +1,11 @@
 :root {
   --font-size: 16px;
+  --ink: #0b1020;
+  --ink-2: #121a33;
+  --paper: #f4f6fb;
+  --azure: #4f7cff;
+  --lavender: #a78bfa;
+  --live: #22c55e;
   --background: 260 87% 3%;
   --foreground: 40 6% 95%;
   --card: 240 6% 9%;
@@ -79,6 +85,13 @@
   --color-sidebar-border: hsl(var(--sidebar-border));
   --color-sidebar-ring: hsl(var(--sidebar-ring));
   --animate-marquee: marquee 20s linear infinite;
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-azure: var(--azure);
+  --color-lavender: var(--lavender);
+  --color-live: var(--live);
+  --font-display: 'Bricolage Grotesque Variable', 'Geist Sans', system-ui, sans-serif;
 }
 
 @keyframes marquee {
@@ -115,6 +128,17 @@
     @apply bg-background text-foreground;
     font-family: 'Geist Sans', 'Inter', system-ui, sans-serif;
     overflow-x: hidden;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.035em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--azure);
+    outline-offset: 3px;
   }
 
   ::selection {
