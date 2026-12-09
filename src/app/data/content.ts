@@ -97,6 +97,26 @@ export const technologies: TechCategory[] = [
 
 export const projects: Project[] = [
   {
+    id: 8,
+    title: 'DentaIA',
+    description:
+      'Plataforma de orientación preventiva en salud bucal con análisis de fotografías por IA y directorio odontológico.',
+    longDescription:
+      'Aplicación web adaptable que integra contenido educativo, rutinas preventivas, gestión de solicitudes, análisis orientativo de fotografías dentales mediante visión artificial y un directorio de odontólogos. Ofrece vistas diferenciadas para paciente, odontólogo y administración, un asistente conversacional (Denti) y pagos con Stripe en modo de prueba. Proyecto académico desarrollado en equipo: los resultados son educativos y no reemplazan un diagnóstico profesional.',
+    category: 'Salud digital',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Python', 'FastAPI', 'OpenAI API'],
+    highlights: [
+      'Análisis orientativo de fotos con visión artificial',
+      'Directorio odontológico con mapa',
+      'Roles: paciente, odontólogo y admin',
+      'Asistente conversacional Denti',
+      'Seguridad con RLS y consentimiento',
+      'Pipeline DevSecOps de 35 jobs'
+    ],
+    image: '/images/dentaia.jpg',
+    liveUrl: 'https://dent-ai-five.vercel.app'
+  },
+  {
     id: 2,
     title: 'Sistema de gestión empresarial tipo SaaS',
     description:
@@ -120,19 +140,6 @@ export const projects: Project[] = [
     highlights: ['Gestión de tareas y cursos', 'Planificador semanal', 'Asistente académico con IA', 'Autenticación con Google'],
     image: '/images/studyflow-ai.png',
     liveUrl: 'https://study-flow-ai-usil.vercel.app/'
-  },
-  {
-    id: 4,
-    title: 'Puerta Inteligente Emocional',
-    description:
-      'Aplicación que reconoce expresiones faciales y simula una puerta inteligente controlada por emociones.',
-    longDescription:
-      'Proyecto de visión artificial que usa una CNN para clasificar siete emociones. La puerta simulada se abre al detectar felicidad con suficiente confianza y un modelo de lenguaje genera una respuesta contextual.',
-    category: 'IA aplicada',
-    technologies: ['Python', 'Keras', 'OpenCV', 'Gradio', 'Hugging Face'],
-    highlights: ['Clasificación de emociones', 'Detección facial', 'CNN + LLM', 'Despliegue en Hugging Face'],
-    image: 'https://cdn-thumbnails.huggingface.co/social-thumbnails/spaces/Jhannn/emotion-smart-door.png',
-    liveUrl: 'https://huggingface.co/spaces/Jhannn/emotion-smart-door'
   },
   {
     id: 5,

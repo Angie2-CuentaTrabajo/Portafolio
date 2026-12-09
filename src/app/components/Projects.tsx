@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import type { PointerEvent } from 'react';
-import { ArrowUpRight, Bot, BriefcaseBusiness, ChartNoAxesCombined, ExternalLink, FileCog, Globe2, Landmark, X } from 'lucide-react';
+import { ArrowUpRight, Bot, HeartPulse, BriefcaseBusiness, ChartNoAxesCombined, ExternalLink, FileCog, Globe2, Landmark, X } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
 import { useModalBehavior } from '../hooks/useModalBehavior';
@@ -15,10 +15,11 @@ const projectIcons: Record<string, LucideIcon> = {
   'IA aplicada': Bot,
   Datos: ChartNoAxesCombined,
   Automatización: FileCog,
-  'Gestión pública': Landmark
+  'Gestión pública': Landmark,
+  'Salud digital': HeartPulse
 };
 
-const featuredProjectIds = [3, 6, 7];
+const featuredProjectIds = [8, 3, 6, 7];
 const orderedProjects = [...projects].sort((a, b) => {
   const aPosition = featuredProjectIds.indexOf(a.id);
   const bPosition = featuredProjectIds.indexOf(b.id);
